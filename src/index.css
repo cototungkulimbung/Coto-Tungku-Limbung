@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #FAF6F0;
+  --color-linen: #F3ECE2;
+  --color-sand: #E5DCD0;
+  --color-sand-dark: #D5C8B8;
+  --color-espresso: #2E1E14;
+  --color-espresso-deep: #22150D;
+  --color-espresso-soft: #5C493C;
+  --color-espresso-muted: #7C685A;
+  --color-emerald-brand: #0F766E;
+  --color-emerald-hover: #0D625B;
+  --color-emerald-tint: #E6F4F2;
+  --color-amber-warn: #B45309;
+  --color-amber-tint: #FEF3E2;
+  --color-crimson-alert: #B91C1C;
+  --color-crimson-tint: #FDECEC;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-emerald-brand);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Stylesheet for Daily Summary & Cash Closing Thermal/A4 Receipts */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}

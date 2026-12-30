@@ -1,0 +1,323 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Pengaturan toko milik pemilik tunggal Warung Coto Tungku Haji Itung.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID pemilik akun Google."
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nama warung yang tampil di aplikasi dan struk."
+        },
+        "storeAddress": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Alamat warung untuk kop cetak."
+        },
+        "storePhone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Nomor telepon warung."
+        },
+        "monthlyTarget": {
+          "type": "number",
+          "description": "Target omzet bulanan dalam Rupiah."
+        },
+        "defaultOpeningCash": {
+          "type": "number",
+          "description": "Modal awal default laci kas harian."
+        },
+        "lastAutoBackupDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Tanggal snapshot backup otomatis terakhir (YYYY-MM-DD)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan profil."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan terakhir."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "storeAddress",
+        "storePhone",
+        "monthlyTarget",
+        "defaultOpeningCash",
+        "lastAutoBackupDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Catatan pendapatan atau pengeluaran harian warung.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number",
+          "description": "Nominal transaksi dalam Rupiah (lebih dari 0)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "qris", "transfer"]
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "category",
+        "amount",
+        "paymentMethod",
+        "date",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DebtRecord": {
+      "title": "DebtRecord",
+      "description": "Catatan utang pemasok atau piutang pelanggan beserta jatuh tempo.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["payable", "receivable"]
+        },
+        "partyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unpaid", "partial", "paid"]
+        },
+        "paymentHistory": {
+          "type": "array",
+          "description": "Daftar cicilan atau pelunasan (maksimal 25 entri)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "kind",
+        "partyName",
+        "phone",
+        "description",
+        "totalAmount",
+        "paidAmount",
+        "dueDate",
+        "status",
+        "paymentHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CashClosing": {
+      "title": "CashClosing",
+      "description": "Rekap tutup kas harian yang memisahkan pemasukan uang tunai dan non-tunai (QRIS/Transfer) beserta hitung uang fisik.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "openingCash": { "type": "number" },
+        "systemCashIn": { "type": "number" },
+        "systemNonCashIn": { "type": "number" },
+        "systemQrisIn": { "type": "number" },
+        "systemTransferIn": { "type": "number" },
+        "verifiedNonCashIn": { "type": "number" },
+        "totalRevenue": { "type": "number" },
+        "systemCashOut": { "type": "number" },
+        "systemNonCashOut": { "type": "number" },
+        "expectedCash": { "type": "number" },
+        "denominations": {
+          "type": "object",
+          "description": "Jumlah lembar/keping pecahan Rupiah (100000 s.d. 100)."
+        },
+        "physicalCash": { "type": "number" },
+        "cashVariance": { "type": "number" },
+        "nonCashVariance": { "type": "number" },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "openingCash",
+        "systemCashIn",
+        "systemNonCashIn",
+        "systemQrisIn",
+        "systemTransferIn",
+        "verifiedNonCashIn",
+        "totalRevenue",
+        "systemCashOut",
+        "systemNonCashOut",
+        "expectedCash",
+        "denominations",
+        "physicalCash",
+        "cashVariance",
+        "nonCashVariance",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BackupSnapshot": {
+      "title": "BackupSnapshot",
+      "description": "Log snapshot backup otomatis maupun manual milik pemilik.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["auto", "manual"]
+        },
+        "checksum": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "summaryCounts": {
+          "type": "object"
+        },
+        "totals": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "trigger",
+        "checksum",
+        "summaryCounts",
+        "totals",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Profil dan pengaturan toko milik pemilik tunggal."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Buku kas harian pemasukan dan pengeluaran warung."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtRecord" },
+      "description": "Daftar utang pemasok dan piutang pelanggan."
+    },
+    "/users/{userId}/cashClosings/{closingId}": {
+      "schema": { "$ref": "#/entities/CashClosing" },
+      "description": "Riwayat tutup kas harian dan opname uang fisik (tunai & non-tunai)."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupSnapshot" },
+      "description": "Riwayat snapshot backup cloud otomatis & manual."
+    }
+  }
+}

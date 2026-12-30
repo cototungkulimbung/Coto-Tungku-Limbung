@@ -1,0 +1,6 @@
+{
+  "name": "Warung Coto Tungku Haji Itung",
+  "description": "Aplikasi laporan pendapatan dan pengeluaran harian, grafik bulanan, ekspor Excel, utang piutang otomatis, kalkulator kas cepat, tutup kas harian (tunai & non-tunai), dan sinkronisasi cloud Google.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
